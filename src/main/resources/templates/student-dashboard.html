@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CraftVoy - Student Dashboard</title>
+
+    <style>
+
+        :root {
+            --primary: #2478ee;
+            --primary-dark: #173b7a;
+            --primary-light: #eaf3ff;
+
+            --text: #132b5c;
+            --muted: #6b7a99;
+
+            --background: #f5f9ff;
+            --white: #ffffff;
+
+            --border: #e5edf7;
+
+            --green: #32c49b;
+            --orange: #ffab35;
+            --purple: #7655e8;
+            --red: #f15b72;
+
+            --shadow: 0 8px 28px rgba(39, 77, 132, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =========================
+           MAIN APP
+        ========================= */
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            width: 255px;
+            background: white;
+            border-right: 1px solid var(--border);
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+
+            padding: 22px 14px;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+        }
+
+        /* =========================
+           BRAND
+        ========================= */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 12px 28px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 14px;
+
+            background: linear-gradient(
+                135deg,
+                #4e9cff,
+                #1768dc
+            );
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-text strong {
+            display: block;
+
+            font-size: 25px;
+
+            color: #163c79;
+
+            letter-spacing: -1px;
+        }
+
+        .brand-text span {
+            display: block;
+
+            color: #6380aa;
+
+            font-size: 12px;
+
+            margin-top: 2px;
+
+            letter-spacing: .4px;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .nav-title {
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #9aabc4;
+
+            text-transform: uppercase;
+
+            padding: 0 15px 9px;
+        }
+
+        .nav {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+        }
+
+        .nav-item {
+            width: 100%;
+
+            border: none;
+
+            background: transparent;
+
+            color: #18386f;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            background: #f0f6ff;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(
+                90deg,
+                #398cf5,
+                #2478ee
+            );
+
+            color: white;
+
+            box-shadow:
+                0 7px 18px rgba(36, 120, 238, 0.22);
+        }
+
+        .nav-icon {
+            width: 23px;
+
+            text-align: center;
+
+            font-size: 18px;
+        }
+
+        .logout {
+            margin-top: auto;
+        }
+
+        /* =========================
+           MAIN AREA
+        ========================= */
+
+        .main {
+            margin-left: 255px;
+
+            width: calc(100% - 255px);
+
+            min-width: 0;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            height: 76px;
+
+            background: white;
+
+            border-bottom: 1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+        .search {
+            width: 55%;
+
+            max-width: 590px;
+
+            height: 42px;
+
+            background: #f6f9fd;
+
+            border: 1px solid #e1e9f5;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 0 15px;
+
+            color: #9aabc4;
+        }
+
+        .search-icon {
+            font-size: 21px;
+        }
+
+        .search input {
+            width: 100%;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            font-size: 13px;
+
+            color: var(--text);
+        }
+
+        .user-area {
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .notification {
+            position: relative;
+
+            font-size: 23px;
+
+            color: #173b7a;
+
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+
+            right: -8px;
+
+            top: -7px;
+
+            width: 19px;
+
+            height: 19px;
+
+            border-radius: 50%;
+
+            background: #f33b4e;
+
+            color: white;
+
+            font-size: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border: 2px solid white;
+        }
+
+        .user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 43px;
+
+            height: 43px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(
+                135deg,
+                #dcecff,
+                #b9d7ff
+            );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .user-info strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .user-info span {
+            display: block;
+
+            font-size: 11px;
+
+            color: var(--muted);
+
+            margin-top: 2px;
+        }
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .content {
+            padding: 28px 30px 45px;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 194px;
+
+            border-radius: 18px;
+
+            padding: 28px 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #d9ebff 0%,
+                    #eaf4ff 58%,
+                    #d7eaff 100%
+                );
+
+            overflow: hidden;
+
+            margin-bottom: 18px;
+
+            position: relative;
+        }
+
+        .hero-copy {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 520px;
+        }
+
+        .hero-copy h1 {
+            font-size: 30px;
+
+            line-height: 1.2;
+
+            margin-bottom: 8px;
+
+            color: #102e68;
+        }
+
+        .hero-copy p {
+            font-size: 15px;
+
+            color: #52709f;
+
+            line-height: 1.5;
+
+            margin-bottom: 16px;
+        }
+
+        .primary-button {
+            border: none;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #286ef0,
+                    #3b8df7
+                );
+
+            color: white;
+
+            padding: 11px 20px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 7px 16px rgba(36, 120, 238, .20);
+        }
+
+        .hero-art {
+            font-size: 88px;
+
+            margin-right: 70px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        /* =========================
+           PROFILE MINI CARD
+        ========================= */
+
+        .profile-mini {
+            width: 335px;
+
+            background: white;
+
+            border: 1px solid #dce7f6;
+
+            border-radius: 16px;
+
+            padding: 18px 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .profile-mini .avatar {
+            width: 76px;
+
+            height: 76px;
+
+            font-size: 40px;
+        }
+
+        .profile-mini strong {
+            font-size: 17px;
+        }
+
+        .profile-mini p {
+            font-size: 13px;
+
+            color: #647898;
+
+            margin-top: 7px;
+
+            line-height: 1.8;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            padding: 18px 20px;
+
+            box-shadow: var(--shadow);
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-icon {
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+        }
+
+        .blue-icon {
+            background: #e4f0ff;
+        }
+
+        .green-icon {
+            background: #dff8ef;
+        }
+
+        .orange-icon {
+            background: #fff0dc;
+        }
+
+        .purple-icon {
+            background: #eee8ff;
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+
+            margin-top: 11px;
+
+            color: #24457c;
+        }
+
+        .stat-number {
+            display: block;
+
+            font-size: 29px;
+
+            margin-top: 3px;
+
+            font-weight: 700;
+        }
+
+        .stat-card small {
+            color: #6780a5;
+
+            font-size: 11px;
+        }
+
+        /* =========================
+           PANELS
+        ========================= */
+
+        .two-column {
+            display: grid;
+
+            grid-template-columns:
+                1.6fr 1fr;
+
+            gap: 18px;
+
+            margin-bottom: 18px;
+        }
+
+        .three-column {
+            display: grid;
+
+            grid-template-columns:
+                1.2fr 1fr 1fr;
+
+            gap: 18px;
+        }
+
+        .panel {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .panel-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+        .panel-header h2 {
+            font-size: 18px;
+
+            color: #122f66;
+        }
+
+        .view-link {
+            font-size: 12px;
+
+            color: var(--primary);
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           SUBJECTS
+        ========================= */
+
+        .subjects {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 11px;
+        }
+
+        .subject-card {
+            border: 1px solid #e2eaf5;
+
+            border-radius: 12px;
+
+            padding: 13px;
+
+            background: white;
+        }
+
+        .subject-icon {
+            width: 43px;
+
+            height: 43px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 21px;
+
+            margin-bottom: 11px;
+        }
+
+        .subject-blue {
+            background: #e2efff;
+        }
+
+        .subject-green {
+            background: #dcf8ee;
+        }
+
+        .subject-pink {
+            background: #ffe4ec;
+        }
+
+        .subject-purple {
+            background: #e9e2ff;
+        }
+
+        .subject-card strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .subject-card span {
+            display: block;
+
+            font-size: 11px;
+
+            color: #6c7d99;
+
+            margin: 4px 0 10px;
+        }
+
+        .progress {
+            height: 7px;
+
+            background: #e8eef7;
+
+            border-radius: 8px;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+
+            background: #2c83f6;
+
+            border-radius: 8px;
+        }
+
+        .subject-footer {
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 10px;
+
+            color: #7184a2;
+
+            margin-top: 7px;
+        }
+
+        /* =========================
+           TODAY TIMETABLE
+        ========================= */
+
+        .schedule-row {
+            display: grid;
+
+            grid-template-columns:
+                40px 105px 8px 1fr auto;
+
+            gap: 10px;
+
+            align-items: center;
+
+            padding: 10px 0;
+
+            border-bottom: 1px solid #edf1f7;
+
+            font-size: 12px;
+        }
+
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+
+        .period {
+            background: #e9f3ff;
+
+            color: #2478ee;
+
+            border-radius: 7px;
+
+            padding: 5px;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+        .schedule-dot {
+            width: 5px;
+
+            height: 24px;
+
+            border-radius: 5px;
+
+            background: #2478ee;
+        }
+
+        .dot-green {
+            background: var(--green);
+        }
+
+        .dot-red {
+            background: var(--red);
+        }
+
+        .dot-purple {
+            background: var(--purple);
+        }
+
+        .dot-orange {
+            background: var(--orange);
+        }
+
+        .room {
+            color: #6e83a5;
+        }
+
+        /* =========================
+           ATTENDANCE
+        ========================= */
+
+        .attendance {
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .attendance-circle {
+            width: 140px;
+
+            height: 140px;
+
+            border-radius: 50%;
+
+            background:
+                conic-gradient(
+                    var(--green) 0 92%,
+                    #e2eaf4 92% 100%
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+        .attendance-circle::after {
+            content: "";
+
+            position: absolute;
+
+            width: 102px;
+
+            height: 102px;
+
+            background: white;
+
+            border-radius: 50%;
+        }
+
+        .attendance-circle span {
+            position: relative;
+
+            z-index: 2;
+
+            font-size: 28px;
+
+            font-weight: 700;
+        }
+
+        .attendance-info {
+            font-size: 12px;
+
+            color: #607697;
+
+            line-height: 2;
+        }
+
+        .attendance-info strong {
+            color: #173b7a;
+        }
+
+        /* =========================
+           ACTIVITY
+        ========================= */
+
+        .activity-item {
+            display: flex;
+
+            gap: 11px;
+
+            padding: 10px 0;
+
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 34px;
+
+            height: 34px;
+
+            border-radius: 50%;
+
+            background: #e9f3ff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .activity-item strong {
+            display: block;
+
+            font-size: 12px;
+        }
+
+        .activity-item span {
+            font-size: 10px;
+
+            color: #7789a4;
+        }
+
+        /* =========================
+           EVENTS
+        ========================= */
+
+        .event-item {
+            padding: 10px 0;
+
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-item strong {
+            font-size: 12px;
+        }
+
+        .event-item span {
+            display: block;
+
+            font-size: 10px;
+
+            color: #7183a0;
+
+            margin-top: 4px;
+        }
+
+        /* =========================
+           SECTION HEADERS
+        ========================= */
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        .section-header h1 {
+            font-size: 27px;
+
+            color: #122f66;
+        }
+
+        .section-header p {
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin-top: 5px;
+        }
+
+        /* =========================
+           PROFILE
+        ========================= */
+
+        .profile-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 14px;
+        }
+
+        .profile-item {
+            background: #f7faff;
+
+            border: 1px solid #e7eef8;
+
+            padding: 16px;
+
+            border-radius: 12px;
+        }
+
+        .profile-item label {
+            display: block;
+
+            color: #7183a0;
+
+            font-size: 11px;
+
+            margin-bottom: 6px;
+        }
+
+        .profile-item span {
+            font-weight: 600;
+
+            font-size: 14px;
+
+            color: #173b7a;
+        }
+
+        /* =========================
+           COURSE
+        ========================= */
+
+        .course-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+        .course-card {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .course-card h3 {
+            font-size: 15px;
+
+            margin-bottom: 7px;
+        }
+
+        .course-card p {
+            font-size: 12px;
+
+            color: var(--muted);
+
+            line-height: 1.5;
+        }
+
+        /* =========================
+           TABLES
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            background: white;
+        }
+
+        .data-table th {
+            background: var(--primary);
+
+            color: white;
+
+            padding: 12px;
+
+            text-align: left;
+
+            font-size: 12px;
+        }
+
+        .data-table td {
+            padding: 12px;
+
+            border-bottom: 1px solid #edf1f7;
+
+            font-size: 12px;
+        }
+
+        .data-table tr:hover td {
+            background: #f7faff;
+        }
+
+        /* =========================
+           ASSIGNMENTS / NOTICES
+        ========================= */
+
+        .notice {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            padding: 18px;
+
+            border-radius: 14px;
+
+            margin-bottom: 12px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .notice h3 {
+            font-size: 14px;
+
+            margin-bottom: 6px;
+
+            color: #173b7a;
+        }
+
+        .notice p {
+            font-size: 12px;
+
+            color: var(--muted);
+
+            line-height: 1.6;
+        }
+
+        /* =========================
+           ATTENDANCE PAGE
+        ========================= */
+
+        .attendance-page {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            padding: 40px;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            box-shadow: var(--shadow);
+        }
+
+        .attendance-number {
+            font-size: 55px;
+
+            font-weight: 800;
+
+            color: var(--primary);
+        }
+
+        .attendance-page p {
+            color: var(--muted);
+
+            margin-top: 6px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1200px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .subjects {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .three-column {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 950px) {
+
+            .sidebar {
+                width: 80px;
+            }
+
+            .brand-text,
+            .nav-title,
+            .nav-item span:not(.nav-icon) {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .nav-item {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 80px;
+
+                width: calc(100% - 80px);
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-mini {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .content {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .search {
+                width: 60%;
+            }
+
+            .stats-grid,
+            .course-grid,
+            .profile-grid,
+            .subjects {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .hero-copy h1 {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                CV
+            </div>
+
+            <div class="brand-text">
+
+                <strong>CraftVoy</strong>
+
+                <span>
+                    Learn · Build · Grow
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-title">
+            Student Portal
+        </div>
+
+
+        <nav class="nav">
+
+            <button
+                class="nav-item active"
+                onclick="showSection('dashboard', this)">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('profile', this)">
+
+                <span class="nav-icon">♙</span>
+
+                <span>
+                    My Profile
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('courses', this)">
+
+                <span class="nav-icon">▣</span>
+
+                <span>
+                    Courses
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('timetable', this)">
+
+                <span class="nav-icon">▦</span>
+
+                <span>
+                    Timetable
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('assignments', this)">
+
+                <span class="nav-icon">☷</span>
+
+                <span>
+                    Assignments
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('marks', this)">
+
+                <span class="nav-icon">▥</span>
+
+                <span>
+                    Marks
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('attendance', this)">
+
+                <span class="nav-icon">✓</span>
+
+                <span>
+                    Attendance
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('announcements', this)">
+
+                <span class="nav-icon">⚑</span>
+
+                <span>
+                    Announcements
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <div class="logout">
+
+            <button
+                class="nav-item"
+                onclick="logout()">
+
+                <span class="nav-icon">↪</span>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <div class="main">
+
+
+        <!-- =========================
+             TOP BAR
+        ========================= -->
+
+        <header class="topbar">
+
+            <div class="search">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    placeholder="Search for subjects, assignments, announcements...">
+
+            </div>
+
+
+            <div class="user-area">
+
+                <div class="notification">
+
+                    ♧
+
+                    <span class="notification-badge">
+                        3
+                    </span>
+
+                </div>
+
+
+                <div class="user">
+
+                    <div class="avatar">
+                        👩🏻‍💻
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong id="headerStudentName">
+                            Student
+                        </strong>
+
+                        <span>
+                            Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             CONTENT
+        ========================= -->
+
+        <main class="content">
+
+
+            <!-- =========================
+                 DASHBOARD
+            ========================= -->
+
+            <section
+                id="dashboard"
+                class="page-section active">
+
+
+                <!-- HERO -->
+
+                <div class="hero">
+
+                    <div class="hero-copy">
+
+                        <h1>
+                            Good Morning,
+                            <span id="welcomeStudentName">
+                                Student
+                            </span>
+                            👋
+                        </h1>
+
+                        <p>
+                            Keep learning, keep growing!
+                            <br>
+                            Every small step today builds
+                            a brighter tomorrow.
+                        </p>
+
+                        <button
+                            class="primary-button"
+                            onclick="showSection('courses', document.querySelectorAll('.nav-item')[2])">
+
+                            Keep Going →
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="hero-art">
+                        👨🏻‍💻
+                    </div>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid">
+
+
+                    <div
+                        class="stat-card"
+                        onclick="showSection('courses', document.querySelectorAll('.nav-item')[2])">
+
+                        <div class="stat-icon blue-icon">
+                            📖
+                        </div>
+
+                        <h3>
+                            Enrolled Subjects
+                        </h3>
+
+                        <span class="stat-number">
+                            4
+                        </span>
+
+                        <small>
+                            View Subjects →
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="stat-card"
+                        onclick="showSection('attendance', document.querySelectorAll('.nav-item')[6])">
+
+                        <div class="stat-icon green-icon">
+                            👥
+                        </div>
+
+                        <h3>
+                            Attendance
+                        </h3>
+
+                        <span class="stat-number">
+                            92%
+                        </span>
+
+                        <small>
+                            View Attendance →
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="stat-card"
+                        onclick="showSection('assignments', document.querySelectorAll('.nav-item')[4])">
+
+                        <div class="stat-icon orange-icon">
+                            ▤
+                        </div>
+
+                        <h3>
+                            Assignments
+                        </h3>
+
+                        <span class="stat-number">
+                            6
+                        </span>
+
+                        <small>
+                            View Assignments →
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="stat-card"
+                        onclick="showSection('marks', document.querySelectorAll('.nav-item')[5])">
+
+                        <div class="stat-icon purple-icon">
+                            ▥
+                        </div>
+
+                        <h3>
+                            Average Marks
+                        </h3>
+
+                        <span class="stat-number">
+                            85%
+                        </span>
+
+                        <small>
+                            View Marks →
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECTS + TIMETABLE -->
+
+                <div class="two-column">
+
+
+                    <!-- SUBJECTS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h2>
+                                My Subjects
+                            </h2>
+
+                            <span
+                                class="view-link"
+                                onclick="showSection('courses', document.querySelectorAll('.nav-item')[2])">
+
+                                View All →
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="subjects">
+
+
+                            <div class="subject-card">
+
+                                <div class="subject-icon subject-blue">
+                                    ➗
+                                </div>
+
+                                <strong>
+                                    Mathematics
+                                </strong>
+
+                                <span>
+                                    Ms. Priya Sharma
+                                </span>
+
+                                <div class="progress">
+                                    <div
+                                        class="progress-bar"
+                                        style="width:80%">
+                                    </div>
+                                </div>
+
+                                <div class="subject-footer">
+
+                                    <span>
+                                        12 Chapters
+                                    </span>
+
+                                    <b>
+                                        80%
+                                    </b>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="subject-card">
+
+                                <div class="subject-icon subject-green">
+                                    ⚗
+                                </div>
+
+                                <strong>
+                                    Science
+                                </strong>
+
+                                <span>
+                                    Mr. Ramesh Kumar
+                                </span>
+
+                                <div class="progress">
+
+                                    <div
+                                        class="progress-bar"
+                                        style="width:65%">
+                                    </div>
+
+                                </div>
+
+                                <div class="subject-footer">
+
+                                    <span>
+                                        10 Chapters
+                                    </span>
+
+                                    <b>
+                                        65%
+                                    </b>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="subject-card">
+
+                                <div class="subject-icon subject-pink">
+                                    ▤
+                                </div>
+
+                                <strong>
+                                    English
+                                </strong>
+
+                                <span>
+                                    Ms. Sneha Joseph
+                                </span>
+
+                                <div class="progress">
+
+                                    <div
+                                        class="progress-bar"
+                                        style="width:75%">
+                                    </div>
+
+                                </div>
+
+                                <div class="subject-footer">
+
+                                    <span>
+                                        8 Chapters
+                                    </span>
+
+                                    <b>
+                                        75%
+                                    </b>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="subject-card">
+
+                                <div class="subject-icon subject-purple">
+                                    💻
+                                </div>
+
+                                <strong>
+                                    Computer Science
+                                </strong>
+
+                                <span>
+                                    Mr. Arjun Nair
+                                </span>
+
+                                <div class="progress">
+
+                                    <div
+                                        class="progress-bar"
+                                        style="width:90%">
+                                    </div>
+
+                                </div>
+
+                                <div class="subject-footer">
+
+                                    <span>
+                                        14 Chapters
+                                    </span>
+
+                                    <b>
+                                        90%
+                                    </b>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TODAY'S TIMETABLE -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h2>
+                                Today's Timetable
+                            </h2>
+
+                            <span
+                                style="
+                                font-size:12px;
+                                color:#6b7a99;
+                                ">
+                                Today
+                            </span>
+
+                        </div>
+
+
+                        <div class="schedule-row">
+
+                            <span class="period">
+                                P1
+                            </span>
+
+                            <span>
+                                08:30 - 09:15
+                            </span>
+
+                            <i class="schedule-dot"></i>
+
+                            <strong>
+                                Mathematics
+                            </strong>
+
+                            <span class="room">
+                                Room 101
+                            </span>
+
+                        </div>
+
+
+                        <div class="schedule-row">
+
+                            <span class="period">
+                                P2
+                            </span>
+
+                            <span>
+                                09:20 - 10:05
+                            </span>
+
+                            <i class="schedule-dot dot-green"></i>
+
+                            <strong>
+                                Science
+                            </strong>
+
+                            <span class="room">
+                                Room 102
+                            </span>
+
+                        </div>
+
+
+                        <div class="schedule-row">
+
+                            <span class="period">
+                                P3
+                            </span>
+
+                            <span>
+                                10:20 - 11:05
+                            </span>
+
+                            <i class="schedule-dot dot-red"></i>
+
+                            <strong>
+                                English
+                            </strong>
+
+                            <span class="room">
+                                Room 101
+                            </span>
+
+                        </div>
+
+
+                        <div class="schedule-row">
+
+                            <span class="period">
+                                P4
+                            </span>
+
+                            <span>
+                                11:10 - 11:55
+                            </span>
+
+                            <i class="schedule-dot dot-purple"></i>
+
+                            <strong>
+                                Computer Science
+                            </strong>
+
+                            <span class="room">
+                                Lab 1
+                            </span>
+
+                        </div>
+
+
+                        <div class="schedule-row">
+
+                            <span class="period">
+                                P5
+                            </span>
+
+                            <span>
+                                12:30 - 01:15
+                            </span>
+
+                            <i class="schedule-dot dot-orange"></i>
+
+                            <strong>
+                                Social Science
+                            </strong>
+
+                            <span class="room">
+                                Room 103
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOWER DASHBOARD -->
+
+                <div class="three-column">
+
+
+                    <!-- ATTENDANCE -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h2>
+                                Attendance Overview
+                            </h2>
+
+                            <span
+                                style="
+                                font-size:11px;
+                                color:#2478ee;
+                                ">
+                                This Month
+                            </span>
+
+                        </div>
+
+
+                        <div class="attendance">
+
+                            <div class="attendance-circle">
+
+                                <span>
+                                    92%
+                                </span>
+
+                            </div>
+
+
+                            <div class="attendance-info">
+
+                                <div>
+                                    🟢 Present
+                                    <strong>22</strong>
+                                </div>
+
+                                <div>
+                                    🔵 Absent
+                                    <strong>2</strong>
+                                </div>
+
+                                <div>
+                                    ⚪ Late
+                                    <strong>1</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECENT ACTIVITY -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h2>
+                                Recent Activity
+                            </h2>
+
+                            <span class="view-link">
+                                View All →
+                            </span>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                ▤
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    New assignment posted
+                                </strong>
+
+                                <span>
+                                    Mathematics · 2 hours ago
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                ▥
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Marks updated
+                                </strong>
+
+                                <span>
+                                    Science · 5 hours ago
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                ⚑
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    New announcement
+                                </strong>
+
+                                <span>
+                                    School · 1 day ago
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                ✓
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Assignment submitted
+                                </strong>
+
+                                <span>
+                                    English · 2 days ago
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EVENTS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h2>
+                                Upcoming Events
+                            </h2>
+
+                            <span class="view-link">
+                                View All →
+                            </span>
+
+                        </div>
+
+
+                        <div class="event-item">
+
+                            <strong>
+                                SEP 10 · Holiday
+                            </strong>
+
+                            <span>
+                                School Closed
+                            </span>
+
+                        </div>
+
+
+                        <div class="event-item">
+
+                            <strong>
+                                SEP 15 · Unit Test 2
+                            </strong>
+
+                            <span>
+                                Science
+                            </span>
+
+                        </div>
+
+
+                        <div class="event-item">
+
+                            <strong>
+                                SEP 22 · Parent-Teacher Meeting
+                            </strong>
+
+                            <span>
+                                10:00 AM - 01:00 PM
+                            </span>
+
+                        </div>
+
+
+                        <div class="event-item">
+
+                            <strong>
+                                SEP 25 · Project Submission
+                            </strong>
+
+                            <span>
+                                Computer Science
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 PROFILE
+            ========================= -->
+
+            <section
+                id="profile"
+                class="page-section">
+
+                <div class="section-header">
+
+                    <h1>
+                        My Profile
+                    </h1>
+
+                    <p>
+                        View your personal information
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="profile-grid">
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <span id="profileName">
+                                Student
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <span id="profileEmail">
+                                student@example.com
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                Admission No
+                            </label>
+
+                            <span id="profileAdmissionNo">
+                                VN2026001
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                Status
+                            </label>
+
+                            <span id="profileStatus">
+                                ACTIVE
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                Date of Birth
+                            </label>
+
+                            <span id="profileDob">
+                                -
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                Phone
+                            </label>
+
+                            <span id="profilePhone">
+                                -
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                City
+                            </label>
+
+                            <span id="profileCity">
+                                -
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-item">
+
+                            <label>
+                                State
+                            </label>
+
+                            <span id="profileState">
+                                -
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 COURSES
+            ========================= -->
+
+            <section
+                id="courses"
+                class="page-section">
+
+                <div class="section-header">
+
+                    <h1>
+                        My Courses
+                    </h1>
+
+                    <p>
+                        Your current subjects
+                    </p>
+
+                </div>
+
+
+                <div class="course-grid">
+
+
+                    <div class="course-card">
+
+                        <h3>
+                            📖 Tamil
+                        </h3>
+
+                        <p>
+                            Tamil language and literature.
+                        </p>
+
+                    </div>
+
+
+                    <div class="course-card">
+
+                        <h3>
+                            📚 English
+                        </h3>
+
+                        <p>
+                            English language and communication.
+                        </p>
+
+                    </div>
+
+
+                    <div class="course-card">
+
+                        <h3>
+                            ➗ Mathematics
+                        </h3>
+
+                        <p>
+                            Mathematics, algebra and geometry.
+                        </p>
+
+                    </div>
+
+
+                    <div class="course-card">
+
+                        <h3>
+                            ⚗ Science
+                        </h3>
+
+                        <p>
+                            Physics, Chemistry and Biology fundamentals.
+                        </p>
+
+                    </div>
+
+
+                    <div class="course-card">
+
+                        <h3>
+                            🌍 Social Science
+                        </h3>
+
+                        <p>
+                            History, Geography, Civics and Economics.
+                        </p>
+
+                    </div>
+
+
+                    <div class="course-card">
+
+                        <h3>
+                            💻 Computer Science
+                        </h3>
+
+                        <p>
+                            Computer fundamentals and programming.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 TIMETABLE
+            ========================= -->
+
+            <section
+                id="timetable"
+                class="page-section">
+
+                <div class="section-header">
+
+                    <h1>
+                        Class Timetable
+                    </h1>
+
+                    <p>
+                        Your weekly school timetable
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Time
+                                    </th>
+
+                                    <th>
+                                        Monday
+                                    </th>
+
+                                    <th>
+                                        Tuesday
+                                    </th>
+
+                                    <th>
+                                        Wednesday
+                                    </th>
+
+                                    <th>
+                                        Thursday
+                                    </th>
+
+                                    <th>
+                                        Friday
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+                                    <td>9:30 - 10:00</td>
+                                    <td>Tamil</td>
+                                    <td>English</td>
+                                    <td>Mathematics</td>
+                                    <td>Science</td>
+                                    <td>Tamil</td>
+                                </tr>
+
+                                <tr>
+                                    <td>10:00 - 10:30</td>
+                                    <td>English</td>
+                                    <td>Mathematics</td>
+                                    <td>Tamil</td>
+                                    <td>Social Science</td>
+                                    <td>English</td>
+                                </tr>
+
+                                <tr>
+                                    <td>10:30 - 11:00</td>
+                                    <td colspan="5">
+                                        ☕ Interval
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>11:00 - 11:30</td>
+                                    <td>Mathematics</td>
+                                    <td>Science</td>
+                                    <td>English</td>
+                                    <td>Tamil</td>
+                                    <td>Mathematics</td>
+                                </tr>
+
+                                <tr>
+                                    <td>11:30 - 12:00</td>
+                                    <td>Science</td>
+                                    <td>Social Science</td>
+                                    <td>Mathematics</td>
+                                    <td>English</td>
+                                    <td>Science</td>
+                                </tr>
+
+                                <tr>
+                                    <td>12:00 - 1:00</td>
+                                    <td colspan="5">
+                                        🍱 Lunch Break
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>1:00 - 1:30</td>
+                                    <td>Social Science</td>
+                                    <td>Tamil</td>
+                                    <td>Science</td>
+                                    <td>Mathematics</td>
+                                    <td>Social Science</td>
+                                </tr>
+
+                                <tr>
+                                    <td>1:30 - 2:15</td>
+                                    <td>Computer Science</td>
+                                    <td>Science</td>
+                                    <td>Social Science</td>
+                                    <td>Computer Science</td>
+                                    <td>English</td>
+                                </tr>
+
+                                <tr>
+                                    <td>2:15 - 3:00</td>
+                                    <td>PT</td>
+                                    <td>Computer Science</td>
+                                    <td>PT</td>
+                                    <td>Science</td>
+                                    <td>Computer Science</td>
+                                </tr>
+
+                                <tr>
+                                    <td>3:00 - 4:00</td>
+                                    <td>Mathematics</td>
+                                    <td>PT</td>
+                                    <td>Computer Science</td>
+                                    <td>Social Science</td>
+                                    <td>Activity</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 ASSIGNMENTS
+            ========================= -->
+
+<section id="assignments" class="page-section">
+
+    <div class="section-header">
+        <h1>Assignments</h1>
+        <p>Your pending and upcoming assignments</p>
+    </div>
+
+    <div id="assignmentList">
+        <div class="notice">
+            <p>Loading assignments...</p>
+        </div>
+    </div>
+
+</section>
+
+<script>
+async function loadAssignments() {
+    const assignmentList = document.getElementById("assignmentList");
+
+    try {
+        const response = await fetch("/api/assignments");
+
+        if (!response.ok) {
+            throw new Error("Failed to load assignments");
+        }
+
+        const assignments = await response.json();
+
+        assignmentList.innerHTML = "";
+
+        if (assignments.length === 0) {
+            assignmentList.innerHTML = `
+                <div class="notice">
+                    <h3>No assignments yet</h3>
+                    <p>Your teacher's assignments will appear here.</p>
+                </div>
+            `;
+            return;
+        }
+
+        assignments.forEach(function (assignment) {
+            const card = document.createElement("div");
+            card.className = "notice";
+
+            const heading = document.createElement("h3");
+            heading.textContent =
+                (assignment.subject ? assignment.subject + " - " : "") +
+                (assignment.title || "Untitled Assignment");
+
+            const details = document.createElement("p");
+            details.textContent =
+                (assignment.description || "No description provided.") +
+                " · Due: " +
+                (assignment.dueDate || "Not specified");
+
+            card.appendChild(heading);
+            card.appendChild(details);
+            assignmentList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Error loading assignments:", error);
+
+        assignmentList.innerHTML = `
+            <div class="notice">
+                <h3>Unable to load assignments</h3>
+                <p>Please refresh the page and try again.</p>
+            </div>
+        `;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadAssignments);
+</script>
+
+
+            <!-- =========================
+                 MARKS
+            ========================= -->
+
+            <section
+                id="marks"
+                class="page-section">
+
+                <div class="section-header">
+
+                    <h1>
+                        My Marks
+                    </h1>
+
+                    <p>
+                        Your recent academic performance
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Subject
+                                    </th>
+
+                                    <th>
+                                        Exam
+                                    </th>
+
+                                    <th>
+                                        Marks
+                                    </th>
+
+                                    <th>
+                                        Grade
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Tamil</td>
+                                    <td>Unit Test</td>
+                                    <td>85 / 100</td>
+                                    <td>A</td>
+                                </tr>
+
+                                <tr>
+                                    <td>English</td>
+                                    <td>Unit Test</td>
+                                    <td>82 / 100</td>
+                                    <td>A</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Mathematics</td>
+                                    <td>Unit Test</td>
+                                    <td>90 / 100</td>
+                                    <td>A+</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Science</td>
+                                    <td>Unit Test</td>
+                                    <td>78 / 100</td>
+                                    <td>B+</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Social Science</td>
+                                    <td>Unit Test</td>
+                                    <td>80 / 100</td>
+                                    <td>A</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Computer Science</td>
+                                    <td>Unit Test</td>
+                                    <td>88 / 100</td>
+                                    <td>A</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 ATTENDANCE
+            ========================= -->
+
+            <section
+                id="attendance"
+                class="page-section">
+
+                <div class="section-header">
+
+                    <h1>
+                        Attendance
+                    </h1>
+
+                    <p>
+                        Your attendance summary
+                    </p>
+
+                </div>
+
+
+                <div class="attendance-page">
+
+                    <div class="attendance-number">
+                        92%
+                    </div>
+
+                    <p>
+                        Overall Attendance
+                    </p>
+
+                    <br>
+
+                    <p>
+                        Present: 22 Days
+                    </p>
+
+                    <p>
+                        Absent: 2 Days
+                    </p>
+
+                    <p>
+                        Late: 1 Day
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 ANNOUNCEMENTS
+            ========================= -->
+
+            <section
+                id="announcements"
+                class="page-section">
+
+                <div class="section-header">
+
+                    <h1>
+                        Announcements
+                    </h1>
+
+                    <p>
+                        Latest CraftVoy announcements
+                    </p>
+
+                </div>
+
+
+                <div class="notice">
+
+                    <h3>
+                        📢 Parent-Teacher Meeting
+                    </h3>
+
+                    <p>
+                        Parent-Teacher meeting will be
+                        conducted this Saturday.
+                    </p>
+
+                </div>
+
+
+                <div class="notice">
+
+                    <h3>
+                        📢 Sports Day
+                    </h3>
+
+                    <p>
+                        Annual Sports Day practice will
+                        begin from next week.
+                    </p>
+
+                </div>
+
+
+                <div class="notice">
+
+                    <h3>
+                        📢 CraftVoy Holiday Notice
+                    </h3>
+
+                    <p>
+                        Students will be notified about
+                        upcoming holidays through the portal.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+    /* =========================
+       NAVIGATION
+    ========================= */
+
+    function showSection(sectionId, clickedMenu) {
+
+        console.log(
+            "Opening section:",
+            sectionId
+        );
+
+
+        document
+            .querySelectorAll(".page-section")
+            .forEach(function(section) {
+
+                section.classList.remove("active");
+
+            });
+
+
+        const selectedSection =
+            document.getElementById(sectionId);
+
+
+        if (selectedSection) {
+
+            selectedSection.classList.add("active");
+
+            // Refresh assignments each time the student opens this section.
+            if (sectionId === "assignments" &&
+                typeof loadAssignments === "function") {
+                loadAssignments();
+            }
+
+        }
+
+
+        document
+            .querySelectorAll(".nav-item")
+            .forEach(function(item) {
+
+                item.classList.remove("active");
+
+            });
+
+
+        if (clickedMenu) {
+
+            clickedMenu.classList.add("active");
+
+        }
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =========================
+       HELPER
+    ========================= */
+
+    function setText(id, value) {
+
+        const element =
+            document.getElementById(id);
+
+
+        if (
+            element &&
+            value !== undefined &&
+            value !== null
+        ) {
+
+            element.textContent = value;
+
+        }
+
+    }
+
+
+    /* =========================
+       LOAD STUDENT DATA
+    ========================= */
+
+    function loadStudentData() {
+
+
+        /*
+         * First load login information.
+         */
+
+        const savedUser =
+            localStorage.getItem(
+                "loggedInUser"
+            );
+
+
+        if (savedUser) {
+
+            try {
+
+                const user =
+                    JSON.parse(savedUser);
+
+
+                if (user.fullName) {
+
+                    setText(
+                        "welcomeStudentName",
+                        user.fullName
+                    );
+
+                    setText(
+                        "headerStudentName",
+                        user.fullName
+                    );
+
+                    setText(
+                        "profileName",
+                        user.fullName
+                    );
+
+                }
+
+
+                if (user.email) {
+
+                    setText(
+                        "profileEmail",
+                        user.email
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Unable to read login data:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        /*
+         * Connect Student Dashboard
+         * with PostgreSQL-backed API.
+         *
+         * Temporary demo:
+         * uses the first student record.
+         *
+         * Later:
+         * authenticated student UUID
+         * will be used.
+         */
+
+        fetch("/api/students")
+
+            .then(function(response) {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Student API failed"
+                    );
+
+                }
+
+                return response.json();
+
+            })
+
+            .then(function(students) {
+
+                console.log(
+                    "Student API data:",
+                    students
+                );
+
+
+                if (
+                    !students ||
+                    students.length === 0
+                ) {
+
+                    console.log(
+                        "No student records found."
+                    );
+
+                    return;
+
+                }
+
+
+                const student =
+                    students[0];
+
+
+                const person =
+                    student.person || {};
+
+
+                /*
+                 * Build full name
+                 */
+
+                const fullName =
+                    [
+                        person.firstName,
+                        person.middleName,
+                        person.lastName
+                    ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+                if (fullName) {
+
+                    setText(
+                        "welcomeStudentName",
+                        fullName
+                    );
+
+                    setText(
+                        "headerStudentName",
+                        fullName
+                    );
+
+                    setText(
+                        "profileName",
+                        fullName
+                    );
+
+                }
+
+
+                /*
+                 * Student data
+                 */
+
+                setText(
+                    "profileEmail",
+                    person.email
+                );
+
+
+                setText(
+                    "profileAdmissionNo",
+                    student.admissionNo
+                );
+
+
+                setText(
+                    "profileStatus",
+                    student.status
+                );
+
+
+                setText(
+                    "profileDob",
+                    person.dateOfBirth
+                );
+
+
+                setText(
+                    "profilePhone",
+                    person.phone
+                );
+
+
+                setText(
+                    "profileCity",
+                    person.city
+                );
+
+
+                setText(
+                    "profileState",
+                    person.state
+                );
+
+            })
+
+            .catch(function(error) {
+
+                console.error(
+                    "Unable to load Student API:",
+                    error
+                );
+
+            });
+
+    }
+
+
+    /* =========================
+       LOGOUT
+    ========================= */
+
+    function logout() {
+
+        localStorage.removeItem(
+            "loggedInUser"
+        );
+
+
+        window.location.href =
+            "/login";
+
+    }
+
+
+    /* =========================
+       PAGE LOAD
+    ========================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            loadStudentData();
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

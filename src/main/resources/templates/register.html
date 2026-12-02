@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Vidya Niketan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 900px;
+            min-height: 650px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 10px 35px rgba(0, 80, 180, 0.15);
+        }
+
+        .left-section {
+            width: 45%;
+            background: linear-gradient(135deg, #0878f9, #2189e8);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            color: #176cf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .left-section h1 {
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .left-section p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .contact {
+            margin-top: 35px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .right-section {
+            width: 55%;
+            padding: 55px;
+        }
+
+        .right-section h2 {
+            color: #073d75;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccd8e8;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #1677ff;
+            box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #126df5;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #095dcc;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #126df5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                width: 95%;
+                flex-direction: column;
+            }
+
+            .left-section,
+            .right-section {
+                width: 100%;
+            }
+
+            .left-section {
+                padding: 30px;
+            }
+
+            .right-section {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-section">
+
+        <div class="logo">
+            LOGO
+        </div>
+
+        <h1>Vidya Niketan</h1>
+
+        <p>
+            School Management System
+        </p>
+
+        <p>
+            Create your account and access your school dashboard.
+        </p>
+
+        <div class="contact">
+            ☎ 9500856506
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="right-section">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Register to access the school management system
+        </p>
+
+        <form action="/api/users/register" method="post">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Register As</label>
+
+                <select name="role" required>
+
+                    <option value="">Select your role</option>
+
+                    <option value="SYSTEM_ADMIN">
+                        System Admin
+                    </option>
+
+                    <option value="ADMIN">
+                        Admin
+                    </option>
+
+                    <option value="MANAGER">
+                        Manager
+                    </option>
+
+                    <option value="TEACHER">
+                        Teacher
+                    </option>
+
+                    <option value="STUDENT">
+                        Student
+                    </option>
+
+                    <option value="PARENT">
+                        Parent
+                    </option>
+
+                    <option value="STAFF">
+                        Staff
+                    </option>
+
+                </select>
+            </div>
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/login">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

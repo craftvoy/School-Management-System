@@ -1,0 +1,142 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.welcome-onboarding {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 5%;
+  background: linear-gradient(135deg, #eaf4ff, #ffffff, #f2f8ff);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.welcome-logo {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #1766c2;
+  color: white;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.welcome-header h2 {
+  margin: 0;
+  color: #17365d;
+  font-size: 20px;
+}
+
+.welcome-header p {
+  margin: 5px 0 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+.skip-button {
+  border: none;
+  background: transparent;
+  color: #1766c2;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.welcome-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.welcome-image-frame {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 591 / 887;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(30, 90, 150, 0.12);
+  background: #eaf4ff;
+}
+
+.welcome-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.welcome-image.image-0 {
+  transform: translateX(0);
+}
+
+.welcome-image.image-1 {
+  transform: translateX(-33.333333%);
+}
+
+.welcome-image.image-2 {
+  transform: translateX(-66.666667%);
+}
+
+.image-next-click {
+  position: absolute;
+  left: 17%;
+  bottom: 5.5%;
+  width: 66%;
+  height: 7%;
+  border: none;
+  border-radius: 30px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.image-next-click:focus-visible {
+  outline: 3px solid #1766c2;
+}
+
+.welcome-footer {
+  padding: 10px;
+  text-align: center;
+  color: #1766c2;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .welcome-onboarding {
+    padding: 15px;
+  }
+
+  .welcome-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .welcome-header h2 {
+    font-size: 16px;
+  }
+
+  .welcome-image-frame {
+    width: min(100%, 390px);
+  }
+}

@@ -1,0 +1,206 @@
+/* Common School Management System - refined authentication layout */
+
+* { box-sizing: border-box; }
+
+:root {
+  --sms-navy: #12345b;
+  --sms-blue: #1766c2;
+  --sms-blue-dark: #1054a5;
+  --sms-sky: #eaf4ff;
+  --sms-text: #172b4d;
+  --sms-muted: #64748b;
+  --sms-border: #d8e3f0;
+}
+
+.onboard-shell {
+  min-height: 100vh;
+  background: #fff;
+  color: var(--sms-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.onboard-header { display: none; }
+.onboard-layout {
+  width: 100%; min-height: 100vh; margin: 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0; align-items: stretch;
+}
+
+/* Left welcome panel: supports the teacher/student hero image in JSX */
+.onboard-side {
+  min-height: 100vh; padding: 64px clamp(30px, 6vw, 88px);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; isolation: isolate; overflow: hidden;
+  color: #fff; border-radius: 0;
+  background: radial-gradient(circle at 78% 18%, #2c75bb 0, transparent 34%),
+              linear-gradient(145deg, #102e53 0%, #174f88 58%, #2385c7 100%);
+}
+.onboard-side::before, .onboard-side::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(170, 220, 255, .2); border-radius: 50%;
+}
+.onboard-side::before { width: 520px; height: 520px; right: -270px; top: -220px; }
+.onboard-side::after { width: 380px; height: 380px; left: -230px; bottom: -210px; }
+.onboard-side .eyebrow { color: #91d7ff; }
+.eyebrow {
+  margin: 0 0 14px; font-size: 11px; font-weight: 750;
+  letter-spacing: 1.7px; line-height: 1.4; color: #3987dc;
+}
+.onboard-side h1 {
+  max-width: 590px; margin: 0 0 18px; color: #fff;
+  font-size: clamp(30px, 3.25vw, 46px); line-height: 1.16;
+  font-weight: 750; letter-spacing: -1.25px;
+}
+.onboard-side > p:not(.eyebrow) {
+  max-width: 465px; margin: 0; color: #d9e9f8;
+  font-size: 15px; line-height: 1.75;
+}
+.onboard-side nav { display: none; }
+.side-foot {
+  position: absolute; left: clamp(30px, 6vw, 88px); bottom: 28px;
+  color: #d5e7f8; font-size: 12px; letter-spacing: .2px;
+}
+/* Optional image element to add in JSX: <img className="onboard-hero-image" ... /> */
+.onboard-hero-image {
+  display: block; width: min(100%, 560px); max-height: 390px;
+  object-fit: cover; object-position: center; margin: 28px 0 38px;
+  border-radius: 26px 26px 70px 26px;
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: 0 22px 55px rgba(3, 20, 43, .24);
+}
+
+/* Right authentication panel */
+.onboard-panel {
+  width: 100%; max-width: 540px; margin: auto; padding: 58px clamp(28px, 5vw, 66px);
+  background: #fff; border: 0; border-radius: 0; box-shadow: none;
+}
+.onboard-panel > h2 {
+  margin: 0 0 9px; color: var(--sms-text);
+  font-size: clamp(27px, 2.4vw, 34px); line-height: 1.2;
+  font-weight: 750; letter-spacing: -.8px;
+}
+.muted { margin: 0 0 25px; color: var(--sms-muted); font-size: 14px; line-height: 1.65; }
+
+/* Sign in / create account buttons */
+.mode-tabs {
+  display: flex; flex-direction: column; gap: 12px;
+  margin: 22px 0 22px; padding: 0; background: transparent;
+}
+.mode-tabs button {
+  min-height: 49px; padding: 13px 18px; border: 1px solid var(--sms-blue);
+  border-radius: 10px; background: #fff; color: var(--sms-blue);
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.mode-tabs button.selected { background: var(--sms-blue); color: #fff; box-shadow: 0 8px 18px rgba(23,102,194,.16); }
+.mode-tabs button:hover, .primary-btn:hover, .secondary-btn:hover { transform: translateY(-1px); }
+
+.onboard-form { display: grid; gap: 17px; }
+.onboard-form label {
+  display: grid; gap: 8px; color: #334155;
+  font-size: 13px; font-weight: 650; line-height: 1.4;
+}
+.onboard-form input, .onboard-form select, .onboard-form textarea {
+  width: 100%; min-height: 49px; padding: 12px 14px;
+  border: 1px solid var(--sms-border); border-radius: 9px;
+  background: #fbfdff; color: #24364d; outline: none;
+  font: inherit; font-size: 14px; font-weight: 400;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.onboard-form input::placeholder, .onboard-form textarea::placeholder { color: #94a3b8; opacity: 1; }
+.onboard-form input:focus, .onboard-form select:focus, .onboard-form textarea:focus {
+  border-color: #5b9ce5; background: #fff; box-shadow: 0 0 0 3px rgba(23,102,194,.11);
+}
+
+/* Forgot password should be a small text link under the password field */
+.forgot-password-link, .forgot-link {
+  justify-self: end; margin-top: -8px; padding: 0; border: 0;
+  background: transparent; color: var(--sms-blue); font-size: 12px;
+  font-weight: 650; text-decoration: none; cursor: pointer;
+}
+.forgot-password-link:hover, .forgot-link:hover { color: var(--sms-blue-dark); text-decoration: underline; }
+
+.primary-btn, .secondary-btn {
+  min-height: 47px; padding: 12px 17px; border-radius: 10px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.primary-btn { border: 1px solid var(--sms-blue); background: var(--sms-blue); color: #fff; }
+.primary-btn:hover { background: var(--sms-blue-dark); box-shadow: 0 7px 16px rgba(23,102,194,.17); }
+.secondary-btn { border: 1px solid var(--sms-blue); background: #fff; color: var(--sms-blue); }
+.submit-btn { min-height: 49px; margin-top: 3px; }
+.form-help { color: var(--sms-muted); font-size: 12px; line-height: 1.6; }
+.notice { margin: 12px 0; padding: 12px; border-radius: 9px; font-size: 12px; line-height: 1.5; }
+.notice.success { color: #067647; background: #ecfdf3; border: 1px solid #abefc6; }
+.notice.error { color: #b42318; background: #fef3f2; border: 1px solid #fecdca; }
+.panel-footer { margin-top: 25px; padding-top: 18px; border-top: 1px solid #e8edf4; color: var(--sms-muted); font-size: 11px; }
+.panel-footer span { color: var(--sms-blue); }
+.otp-heading h2 { margin: 0 0 8px; color: var(--sms-text); font-size: 23px; line-height: 1.25; }
+.otp-heading .muted { margin-bottom: 12px; }
+
+/* Admin approvals - retained */
+.wide { max-width: 900px; margin: 42px auto; }
+.application-list { display: grid; gap: 12px; margin-top: 20px; }
+.application-card { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; }
+.application-card strong, .application-card span, .application-card small { display: block; }
+.application-card strong { font-size: 14px; }
+.application-card span { margin-top: 5px; color: #475569; font-size: 12px; }
+.application-card small { margin-top: 6px; color: #94a3b8; font-size: 10px; }
+.actions { display: flex; gap: 8px; }
+.security-note { margin-top: 24px; color: #b45309; font-size: 11px; }
+.wide .muted { margin-bottom: 14px; }
+.admin-role-field { display: grid; gap: 7px; margin-top: 12px; color: #334155; font-size: 12px; font-weight: 650; }
+.admin-role-field select { min-height: 40px; padding: 8px 10px; border: 1px solid var(--sms-border); border-radius: 8px; }
+
+@media (max-width: 800px) {
+  .onboard-layout { grid-template-columns: 1fr; }
+  .onboard-side { min-height: 360px; padding: 42px 28px 65px; }
+  .onboard-hero-image { max-height: 220px; margin: 22px 0 28px; }
+  .onboard-panel { max-width: 560px; padding: 42px 28px; }
+  .side-foot { left: 28px; bottom: 22px; }
+}
+@media (max-width: 520px) {
+  .onboard-side { min-height: 300px; padding: 32px 22px 58px; }
+  .onboard-side h1 { font-size: 29px; }
+  .onboard-panel { padding: 34px 22px; }
+  .application-card { align-items: flex-start; flex-direction: column; }
+  .actions { width: 100%; }
+}
+
+
+/* Added left-panel feature labels for the school onboarding hero */
+.onboard-feature-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 8px 0 0;
+  color: #eaf4ff;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+.onboard-feature-row span { display: inline-flex; align-items: center; }
+.onboard-hero-image {
+  width: min(100%, 560px);
+  max-height: 330px;
+  object-fit: cover;
+  object-position: center 48%;
+  margin: 22px 0 34px;
+  border-radius: 24px 24px 64px 24px;
+}
+.forgot-password-link {
+  justify-self: end;
+  margin-top: -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1766c2;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.forgot-password-link:hover { color: #104c96; text-decoration: underline; }
+@media (max-width: 800px) {
+  .onboard-feature-row { margin-top: 8px; }
+  .onboard-hero-image { max-height: 220px; margin: 18px 0 28px; }
+}

@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - CraftVoy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f8fc;
+            color: #1f2937;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .brand {
+            padding: 25px 22px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+            color: #2563eb;
+        }
+
+        .brand h1 span {
+            color: #111827;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .nav-container {
+            padding: 15px 12px 30px;
+        }
+
+        .nav-title {
+            font-size: 11px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 12px 12px 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            margin-bottom: 3px;
+            border-radius: 9px;
+            color: #4b5563;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: #f3f7ff;
+            color: #2563eb;
+        }
+
+        .nav-item.active {
+            background: #eaf2ff;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .page-title h2 {
+            font-size: 20px;
+        }
+
+        .page-title p {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 3px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .admin-profile strong {
+            font-size: 13px;
+        }
+
+        .admin-profile small {
+            display: block;
+            color: #6b7280;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .content {
+            padding: 28px 30px;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* =========================
+           WELCOME
+        ========================= */
+
+        .welcome {
+            background: linear-gradient(135deg, #2563eb, #4f8df7);
+            color: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .welcome h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            background: #eff6ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-card h4 {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+        }
+
+        .stat-card small {
+            display: block;
+            margin-top: 8px;
+            color: #16a34a;
+        }
+
+        /* =========================
+           PANELS
+        ========================= */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .panel,
+        .section-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .panel-header,
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h3,
+        .section-header h2 {
+            font-size: 18px;
+        }
+
+        .panel-header p,
+        .section-header p {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f3;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        td {
+            color: #374151;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           QUICK ACTIONS
+        ========================= */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quick-action {
+            border: 1px solid #dbeafe;
+            background: #f8fbff;
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quick-action:hover {
+            background: #eff6ff;
+        }
+
+        .quick-action strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .quick-action span {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status.active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .status.inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status.paid {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* =========================
+           SEARCH AREA
+        ========================= */
+
+        .search-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-input,
+        .select-input,
+        .form-input {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 11px 12px;
+            outline: none;
+            background: white;
+            font-size: 13px;
+        }
+
+        .search-input {
+            flex: 1;
+        }
+
+        .search-input:focus,
+        .select-input:focus,
+        .form-input:focus {
+            border-color: #2563eb;
+        }
+
+        /* =========================
+           FORMS
+        ========================= */
+
+        .form-container {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .form-container.show {
+            display: block;
+        }
+
+        .form-title {
+            margin-bottom: 20px;
+        }
+
+        .form-title h3 {
+            font-size: 18px;
+        }
+
+        .form-title p {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .form-section-title {
+            font-size: 14px;
+            margin: 22px 0 12px;
+            color: #374151;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4b5563;
+        }
+
+        .form-input {
+            width: 100%;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        /* =========================
+           MODULE CARDS
+        ========================= */
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .module-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .module-card:hover {
+            border-color: #bfdbfe;
+            transform: translateY(-2px);
+        }
+
+        .module-icon {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .module-card h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .module-card p {
+            color: #6b7280;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           REPORT CARDS
+        ========================= */
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .report-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .report-card h3 {
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .report-card p {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           ACTIVITY
+        ========================= */
+
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f3;
+        }
+
+        .activity-icon {
+            width: 35px;
+            height: 35px;
+            background: #eff6ff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .activity-item strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .activity-item span {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-area {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h1>Craft<span>Voy</span></h1>
+        <p>School Management System</p>
+    </div>
+
+    <div class="nav-container">
+
+        <div class="nav-title">Main</div>
+
+        <div class="nav-item active"
+             onclick="showSection('dashboard', this)">
+            <span class="nav-icon">🏠</span>
+            <span>Dashboard</span>
+        </div>
+
+
+        <div class="nav-title">Management</div>
+
+        <div class="nav-item"
+             onclick="showSection('users', this)">
+            <span class="nav-icon">👥</span>
+            <span>User Management</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('students', this)">
+            <span class="nav-icon">🎓</span>
+            <span>Student Management</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('teachers', this)">
+            <span class="nav-icon">👨‍🏫</span>
+            <span>Teacher Management</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('parents', this)">
+            <span class="nav-icon">👪</span>
+            <span>Parent Management</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('staff', this)">
+            <span class="nav-icon">👨‍💼</span>
+            <span>Staff Management</span>
+        </div>
+
+
+        <div class="nav-title">Academics</div>
+
+        <div class="nav-item"
+             onclick="showSection('classes', this)">
+            <span class="nav-icon">🏫</span>
+            <span>Class & Section</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('academic-year', this)">
+            <span class="nav-icon">📅</span>
+            <span>Academic Year</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('attendance', this)">
+            <span class="nav-icon">✅</span>
+            <span>Attendance</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('timetable', this)">
+            <span class="nav-icon">🕐</span>
+            <span>Timetable</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('examination', this)">
+            <span class="nav-icon">📝</span>
+            <span>Examination</span>
+        </div>
+
+
+        <div class="nav-title">Finance & Operations</div>
+
+        <div class="nav-item"
+             onclick="showSection('fees', this)">
+            <span class="nav-icon">💰</span>
+            <span>Fees Management</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('leave', this)">
+            <span class="nav-icon">📋</span>
+            <span>Leave Management</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('transport', this)">
+            <span class="nav-icon">🚌</span>
+            <span>Transport</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('library', this)">
+            <span class="nav-icon">📚</span>
+            <span>Library</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('inventory', this)">
+            <span class="nav-icon">📦</span>
+            <span>Inventory</span>
+        </div>
+
+
+        <div class="nav-title">Communication</div>
+
+        <div class="nav-item"
+             onclick="showSection('announcements', this)">
+            <span class="nav-icon">📢</span>
+            <span>Notices & Announcements</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('communication', this)">
+            <span class="nav-icon">💬</span>
+            <span>Communication</span>
+        </div>
+
+
+        <div class="nav-title">Reports & Documents</div>
+
+        <div class="nav-item"
+             onclick="showSection('reports', this)">
+            <span class="nav-icon">📊</span>
+            <span>Reports</span>
+        </div>
+
+        <div class="nav-item"
+             onclick="showSection('documents', this)">
+            <span class="nav-icon">📄</span>
+            <span>Documents</span>
+        </div>
+
+
+        <div class="nav-title">System</div>
+
+        <div class="nav-item"
+             onclick="showSection('settings', this)">
+            <span class="nav-icon">⚙️</span>
+            <span>System Settings</span>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="page-title">
+            <h2 id="pageTitle">Admin Dashboard</h2>
+            <p>School Administration Portal</p>
+        </div>
+
+        <div class="top-actions">
+
+            <div class="notification">
+                🔔
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>School Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section id="dashboard" class="section active">
+
+            <div class="welcome">
+
+                <h1>Welcome, Admin 👋</h1>
+
+                <p>
+                    Manage students, teachers, academics, fees and
+                    school operations from one centralized dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <h4>Total Students</h4>
+                            <h2>120</h2>
+                        </div>
+
+                        <div class="stat-icon">
+                            🎓
+                        </div>
+
+                    </div>
+
+                    <small>↑ Active students</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <h4>Total Teachers</h4>
+                            <h2>25</h2>
+                        </div>
+
+                        <div class="stat-icon">
+                            👨‍🏫
+                        </div>
+
+                    </div>
+
+                    <small>↑ Teaching staff</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <h4>Pending Fees</h4>
+                            <h2>18</h2>
+                        </div>
+
+                        <div class="stat-icon">
+                            💰
+                        </div>
+
+                    </div>
+
+                    <small>Requires attention</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <h4>Attendance</h4>
+                            <h2>94%</h2>
+                        </div>
+
+                        <div class="stat-icon">
+                            ✅
+                        </div>
+
+                    </div>
+
+                    <small>Today's overview</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Recent Activities</h3>
+                            <p>Latest school administration activities</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            🎓
+                        </div>
+
+                        <div>
+                            <strong>New student enrollment</strong>
+                            <span>Student admission record created</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            👨‍🏫
+                        </div>
+
+                        <div>
+                            <strong>Teacher profile updated</strong>
+                            <span>Teacher information was updated</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            💰
+                        </div>
+
+                        <div>
+                            <strong>Fee payment recorded</strong>
+                            <span>Student fee payment updated</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            📢
+                        </div>
+
+                        <div>
+                            <strong>Announcement published</strong>
+                            <span>School notice published</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Common admin tasks</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+                        <div class="quick-action"
+                             onclick="showSection('students')">
+
+                            <strong>➕ Add Student</strong>
+
+                            <span>
+                                Enroll a new student
+                            </span>
+
+                        </div>
+
+
+                        <div class="quick-action"
+                             onclick="showSection('teachers')">
+
+                            <strong>➕ Add Teacher</strong>
+
+                            <span>
+                                Register a teacher
+                            </span>
+
+                        </div>
+
+
+                        <div class="quick-action"
+                             onclick="showSection('fees')">
+
+                            <strong>💰 Fees</strong>
+
+                            <span>
+                                Manage payments
+                            </span>
+
+                        </div>
+
+
+                        <div class="quick-action"
+                             onclick="showSection('announcements')">
+
+                            <strong>📢 Notice</strong>
+
+                            <span>
+                                Publish announcement
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             USER MANAGEMENT
+        ================================================== -->
+
+        <section id="users" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>User Management</h2>
+
+                        <p>
+                            Create, update, deactivate users and assign roles.
+                        </p>
+                    </div>
+
+                    <button class="btn">
+                        + Create User
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h4>Total Users</h4>
+                        <h2>145</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Active Users</h4>
+                        <h2>140</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Inactive Users</h4>
+                        <h2>5</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Roles</h4>
+                        <h2>7</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                        <tr>
+                            <td>School Admin</td>
+                            <td>admin@school.com</td>
+                            <td>Admin</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-secondary">
+                                    Manage
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Test Teacher</td>
+                            <td>teacher1@test.com</td>
+                            <td>Teacher</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-secondary">
+                                    Manage
+                                </button>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             STUDENTS
+        ================================================== -->
+
+        <section id="students" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Student Management</h2>
+
+                        <p>
+                            Add students, update student details and manage
+                            admission records.
+                        </p>
+                    </div>
+
+                    <button class="btn"
+                            onclick="showAddStudentForm()">
+                        + Add Student
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h4>Total Students</h4>
+                        <h2>120</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>New Admissions</h4>
+                        <h2>12</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Active Students</h4>
+                        <h2>115</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Inactive</h4>
+                        <h2>5</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="search-area">
+
+                    <input
+                        class="search-input"
+                        type="text"
+                        placeholder="🔍 Search student..."
+                    >
+
+                    <select class="select-input">
+
+                        <option>All Grades</option>
+                        <option>Grade 10</option>
+                        <option>Grade 9</option>
+                        <option>Grade 8</option>
+
+                    </select>
+
+                    <select class="select-input">
+
+                        <option>All Status</option>
+                        <option>Active</option>
+                        <option>Inactive</option>
+
+                    </select>
+
+                </div>
+
+
+                <h3 style="margin-bottom:15px;">
+                    Student List
+                </h3>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Admission No</th>
+                            <th>Name</th>
+                            <th>Grade</th>
+                            <th>Section</th>
+                            <th>Admission Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                        <tr>
+                            <td>STU001</td>
+                            <td>Test Student</td>
+                            <td>Grade 10</td>
+                            <td>A</td>
+                            <td>01-06-2026</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-secondary">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>STU002</td>
+                            <td>Arun Kumar</td>
+                            <td>Grade 9</td>
+                            <td>B</td>
+                            <td>05-06-2026</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-secondary">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ADD STUDENT FORM -->
+
+                <div id="addStudentForm"
+                     class="form-container">
+
+                    <div class="form-title">
+
+                        <h3>Add New Student</h3>
+
+                        <p>
+                            Enter student personal and admission details.
+                        </p>
+
+                    </div>
+
+
+                    <h4 class="form-section-title">
+                        Personal Information
+                    </h4>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>First Name</label>
+
+                            <input
+                                id="studentFirstName"
+                                class="form-input"
+                                type="text"
+                                placeholder="Enter first name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Last Name</label>
+
+                            <input
+                                id="studentLastName"
+                                class="form-input"
+                                type="text"
+                                placeholder="Enter last name"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Date of Birth</label>
+
+                            <input
+                                id="studentDateOfBirth"
+                                class="form-input"
+                                type="date"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Gender</label>
+
+                            <select id="studentGender" class="form-input">
+
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Email</label>
+
+                            <input
+                                id="studentEmail"
+                                class="form-input"
+                                type="email"
+                                placeholder="student@email.com"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Phone</label>
+
+                            <input
+                                id="studentPhone"
+                                class="form-input"
+                                type="tel"
+                                placeholder="Enter phone number"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <h4 class="form-section-title">
+                        Admission Information
+                    </h4>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Admission Number</label>
+
+                            <input
+                                id="studentAdmissionNo"
+                                class="form-input"
+                                type="text"
+                                placeholder="STU003"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Admission Date</label>
+
+                            <input
+                                id="studentAdmissionDate"
+                                class="form-input"
+                                type="date"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Grade</label>
+
+                            <select class="form-input">
+
+                                <option>Select Grade</option>
+                                <option>Grade 10</option>
+                                <option>Grade 9</option>
+                                <option>Grade 8</option>
+                                <option>Grade 7</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Section</label>
+
+                            <select class="form-input">
+
+                                <option>Select Section</option>
+                                <option>A</option>
+                                <option>B</option>
+                                <option>C</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            class="btn-secondary"
+                            onclick="hideAddStudentForm()">
+                            Cancel
+                        </button>
+
+                        <button
+                            class="btn"
+                            onclick="saveStudentDemo()">
+                            Save Student
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TEACHERS
+        ================================================== -->
+
+        <section id="teachers" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Teacher Management</h2>
+
+                        <p>
+                            Add teachers, manage profiles, subjects and classes.
+                        </p>
+                    </div>
+
+                    <button class="btn"
+                            onclick="showAddTeacherForm()">
+                        + Add Teacher
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h4>Total Teachers</h4>
+                        <h2>25</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Active Teachers</h4>
+                        <h2>23</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Subjects</h4>
+                        <h2>18</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Classes Assigned</h4>
+                        <h2>32</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="search-area">
+
+                    <input
+                        class="search-input"
+                        type="text"
+                        placeholder="🔍 Search teacher..."
+                    >
+
+                    <select class="select-input">
+
+                        <option>All Subjects</option>
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>English</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Teacher ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Classes</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                        <tr>
+                            <td>TCH001</td>
+                            <td>Test Teacher</td>
+                            <td>Mathematics</td>
+                            <td>Grade 9, 10</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-secondary">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>TCH002</td>
+                            <td>Priya Teacher</td>
+                            <td>Science</td>
+                            <td>Grade 8</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-secondary">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ADD TEACHER -->
+
+                <div id="addTeacherForm"
+                     class="form-container">
+
+                    <div class="form-title">
+
+                        <h3>Add New Teacher</h3>
+
+                        <p>
+                            Enter teacher profile and employment information.
+                        </p>
+
+                    </div>
+
+
+                    <h4 class="form-section-title">
+                        Personal Information
+                    </h4>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>First Name</label>
+
+                            <input
+                                class="form-input"
+                                type="text"
+                                placeholder="Enter first name"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Last Name</label>
+
+                            <input
+                                class="form-input"
+                                type="text"
+                                placeholder="Enter last name"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Email</label>
+
+                            <input
+                                class="form-input"
+                                type="email"
+                                placeholder="teacher@email.com"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Phone</label>
+
+                            <input
+                                class="form-input"
+                                type="tel"
+                                placeholder="Enter phone number"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <h4 class="form-section-title">
+                        Teaching Information
+                    </h4>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Employee ID</label>
+
+                            <input
+                                class="form-input"
+                                type="text"
+                                placeholder="TCH003"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Subject</label>
+
+                            <select class="form-input">
+
+                                <option>Select Subject</option>
+                                <option>Mathematics</option>
+                                <option>Science</option>
+                                <option>English</option>
+                                <option>Computer Science</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Joining Date</label>
+
+                            <input
+                                class="form-input"
+                                type="date"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Employment Type</label>
+
+                            <select class="form-input">
+
+                                <option>Select Type</option>
+                                <option>Full Time</option>
+                                <option>Part Time</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            class="btn-secondary"
+                            onclick="hideAddTeacherForm()">
+                            Cancel
+                        </button>
+
+                        <button
+                            class="btn"
+                            onclick="saveTeacherDemo()">
+                            Save Teacher
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PARENTS
+        ================================================== -->
+
+        <section id="parents" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Parent Management</h2>
+
+                        <p>
+                            Manage parent and guardian details and student relationships.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Add Parent
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h4>Total Parents</h4>
+                        <h2>105</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Guardians</h4>
+                        <h2>110</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Linked Students</h4>
+                        <h2>120</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Pending Profiles</h4>
+                        <h2>4</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Parent Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Student</th>
+                            <th>Relationship</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>Raj Kumar</td>
+                            <td>9876543210</td>
+                            <td>raj@email.com</td>
+                            <td>Test Student</td>
+                            <td>Father</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             STAFF
+        ================================================== -->
+
+        <section id="staff" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Staff Management</h2>
+
+                        <p>
+                            Manage non-teaching staff including office staff,
+                            drivers and librarians.
+                        </p>
+                    </div>
+
+                    <button class="btn">
+                        + Add Staff
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Staff ID</th>
+                            <th>Name</th>
+                            <th>Designation</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>STF001</td>
+                            <td>Office Staff</td>
+                            <td>Administrator</td>
+                            <td>Office</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>STF002</td>
+                            <td>Library Staff</td>
+                            <td>Librarian</td>
+                            <td>Library</td>
+                            <td>
+                                <span class="status active">
+                                    Active
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CLASS & SECTION
+        ================================================== -->
+
+        <section id="classes" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Class & Section Management</h2>
+
+                        <p>
+                            Create classes and sections and assign teachers.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Create Section
+                    </button>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🏫</div>
+
+                        <h3>Grade 10 - A</h3>
+
+                        <p>
+                            Class Teacher: Test Teacher
+                            <br>
+                            Students: 30
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🏫</div>
+
+                        <h3>Grade 10 - B</h3>
+
+                        <p>
+                            Class Teacher: Priya Teacher
+                            <br>
+                            Students: 28
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🏫</div>
+
+                        <h3>Grade 9 - A</h3>
+
+                        <p>
+                            Class Teacher: Arun Teacher
+                            <br>
+                            Students: 32
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ACADEMIC YEAR
+        ================================================== -->
+
+        <section id="academic-year" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Academic Year Management</h2>
+
+                        <p>
+                            Create and manage academic years and terms.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Add Academic Year
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Academic Year</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                            <th>Current</th>
+                        </tr>
+
+                        <tr>
+                            <td>2026 - 2027</td>
+                            <td>01-06-2026</td>
+                            <td>31-03-2027</td>
+                            <td>
+                                <span class="status active">
+                                    Open
+                                </span>
+                            </td>
+                            <td>Yes</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ATTENDANCE
+        ================================================== -->
+
+        <section id="attendance" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Attendance Management</h2>
+
+                        <p>
+                            View attendance, corrections and attendance reports.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        Attendance Report
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h4>Present Today</h4>
+                        <h2>112</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Absent Today</h4>
+                        <h2>8</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Attendance Rate</h4>
+                        <h2>94%</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Corrections</h4>
+                        <h2>3</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Class</th>
+                            <th>Total</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Rate</th>
+                        </tr>
+
+                        <tr>
+                            <td>Grade 10 - A</td>
+                            <td>30</td>
+                            <td>28</td>
+                            <td>2</td>
+                            <td>93%</td>
+                        </tr>
+
+                        <tr>
+                            <td>Grade 10 - B</td>
+                            <td>28</td>
+                            <td>27</td>
+                            <td>1</td>
+                            <td>96%</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TIMETABLE
+        ================================================== -->
+
+        <section id="timetable" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Timetable Management</h2>
+
+                        <p>
+                            Create and manage class and teacher timetables.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Create Timetable
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Period</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+
+                        <tr>
+                            <td>1</td>
+                            <td>Maths</td>
+                            <td>Science</td>
+                            <td>English</td>
+                            <td>Maths</td>
+                            <td>Computer</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Science</td>
+                            <td>Maths</td>
+                            <td>Computer</td>
+                            <td>English</td>
+                            <td>Science</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>English</td>
+                            <td>Computer</td>
+                            <td>Maths</td>
+                            <td>Science</td>
+                            <td>English</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FEES
+        ================================================== -->
+
+        <section id="fees" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Fees Management</h2>
+
+                        <p>
+                            Configure fees, track payments, pending fees and receipts.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Create Fee Structure
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h4>Total Collection</h4>
+                        <h2>₹8.5L</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Pending</h4>
+                        <h2>₹1.2L</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Payments</h4>
+                        <h2>102</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Receipts</h4>
+                        <h2>102</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>Fee Type</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>Test Student</td>
+                            <td>Tuition Fee</td>
+                            <td>₹50,000</td>
+                            <td>₹40,000</td>
+                            <td>₹10,000</td>
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Arun Kumar</td>
+                            <td>Tuition Fee</td>
+                            <td>₹50,000</td>
+                            <td>₹50,000</td>
+                            <td>₹0</td>
+                            <td>
+                                <span class="status paid">
+                                    Paid
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             EXAMINATION
+        ================================================== -->
+
+        <section id="examination" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Examination Management</h2>
+
+                        <p>
+                            Manage exams, subjects, marks, grades and results.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Create Exam
+                    </button>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <div class="module-card">
+
+                        <div class="module-icon">📝</div>
+
+                        <h3>Unit Test 1</h3>
+
+                        <p>
+                            Exam schedule and subject configuration.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">📊</div>
+
+                        <h3>Marks Management</h3>
+
+                        <p>
+                            Enter and manage student marks.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🏆</div>
+
+                        <h3>Results</h3>
+
+                        <p>
+                            Generate grades and examination results.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LEAVE
+        ================================================== -->
+
+        <section id="leave" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Leave Management</h2>
+
+                        <p>
+                            Approve or reject teacher and staff leave requests.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Employee</th>
+                            <th>Role</th>
+                            <th>Leave Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                        <tr>
+                            <td>Test Teacher</td>
+                            <td>Teacher</td>
+                            <td>Casual Leave</td>
+                            <td>10-10-2026</td>
+                            <td>11-10-2026</td>
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-secondary">
+                                    Review
+                                </button>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ANNOUNCEMENTS
+        ================================================== -->
+
+        <section id="announcements" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Notices & Announcements</h2>
+
+                        <p>
+                            Publish school-wide notices and announcements.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Create Announcement
+                    </button>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <div class="module-card">
+
+                        <div class="module-icon">📢</div>
+
+                        <h3>School Notice</h3>
+
+                        <p>
+                            General school announcements and important notices.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">📅</div>
+
+                        <h3>Academic Notice</h3>
+
+                        <p>
+                            Academic schedules and examination updates.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">📌</div>
+
+                        <h3>Important Updates</h3>
+
+                        <p>
+                            Important information for students, teachers and parents.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             COMMUNICATION
+        ================================================== -->
+
+        <section id="communication" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Communication</h2>
+
+                        <p>
+                            Send notifications and messages to school users.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + New Message
+                    </button>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <div class="module-card">
+
+                        <div class="module-icon">👨‍🏫</div>
+
+                        <h3>Teachers</h3>
+
+                        <p>
+                            Send messages and notifications to teachers.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🎓</div>
+
+                        <h3>Students</h3>
+
+                        <p>
+                            Send notifications to students.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">👪</div>
+
+                        <h3>Parents</h3>
+
+                        <p>
+                            Communicate important information to parents.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             REPORTS
+        ================================================== -->
+
+        <section id="reports" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Reports</h2>
+
+                        <p>
+                            Generate student, attendance, fees, exam and staff reports.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-grid">
+
+                    <div class="report-card">
+                        <h3>🎓 Student Report</h3>
+                        <p>Student admission and academic information.</p>
+                        <br>
+                        <button class="btn">Generate</button>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>✅ Attendance Report</h3>
+                        <p>Student and staff attendance summary.</p>
+                        <br>
+                        <button class="btn">Generate</button>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>💰 Fees Report</h3>
+                        <p>Payment and pending fee report.</p>
+                        <br>
+                        <button class="btn">Generate</button>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>📝 Examination Report</h3>
+                        <p>Marks, grades and result reports.</p>
+                        <br>
+                        <button class="btn">Generate</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DOCUMENTS
+        ================================================== -->
+
+        <section id="documents" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Documents</h2>
+
+                        <p>
+                            Manage certificates, student documents and official records.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Upload Document
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Document</th>
+                            <th>Type</th>
+                            <th>Owner</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>Student Admission Record</td>
+                            <td>Admission</td>
+                            <td>Test Student</td>
+                            <td>01-06-2026</td>
+                            <td>
+                                <span class="status active">
+                                    Available
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TRANSPORT
+        ================================================== -->
+
+        <section id="transport" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Transport Management</h2>
+
+                        <p>
+                            Manage buses, routes, drivers and student transportation.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Add Vehicle
+                    </button>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🚌</div>
+
+                        <h3>Vehicles</h3>
+
+                        <p>
+                            Manage school buses and vehicle information.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🛣️</div>
+
+                        <h3>Routes</h3>
+
+                        <p>
+                            Configure transport routes and stops.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">👨‍✈️</div>
+
+                        <h3>Drivers</h3>
+
+                        <p>
+                            Manage drivers and transport assignments.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LIBRARY
+        ================================================== -->
+
+        <section id="library" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Library Management</h2>
+
+                        <p>
+                            Manage books, issue/return records and fines.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Add Book
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h4>Total Books</h4>
+                        <h2>2,450</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Issued</h4>
+                        <h2>185</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Available</h4>
+                        <h2>2,265</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h4>Pending Fines</h4>
+                        <h2>12</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Book</th>
+                            <th>Category</th>
+                            <th>Total Copies</th>
+                            <th>Available</th>
+                            <th>Issued</th>
+                        </tr>
+
+                        <tr>
+                            <td>Mathematics - Grade 10</td>
+                            <td>Academic</td>
+                            <td>50</td>
+                            <td>42</td>
+                            <td>8</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             INVENTORY
+        ================================================== -->
+
+        <section id="inventory" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Inventory Management</h2>
+
+                        <p>
+                            Manage school assets, equipment and stock.
+                        </p>
+
+                    </div>
+
+                    <button class="btn">
+                        + Add Asset
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <tr>
+                            <th>Asset ID</th>
+                            <th>Asset Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>AST001</td>
+                            <td>Desktop Computer</td>
+                            <td>IT Equipment</td>
+                            <td>25</td>
+                            <td>
+                                <span class="status active">
+                                    Available
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>AST002</td>
+                            <td>Projector</td>
+                            <td>Equipment</td>
+                            <td>8</td>
+                            <td>
+                                <span class="status active">
+                                    Available
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SETTINGS
+        ================================================== -->
+
+        <section id="settings" class="section">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>System Settings</h2>
+
+                        <p>
+                            Manage school details, roles, permissions and configurations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🏫</div>
+
+                        <h3>School Details</h3>
+
+                        <p>
+                            Manage school name, contact and basic information.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">🔐</div>
+
+                        <h3>Roles & Permissions</h3>
+
+                        <p>
+                            Configure user roles and system permissions.
+                        </p>
+
+                    </div>
+
+
+                    <div class="module-card">
+
+                        <div class="module-icon">⚙️</div>
+
+                        <h3>System Configuration</h3>
+
+                        <p>
+                            Configure system-level settings.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    /* ==========================================
+       NAVIGATION
+    ========================================== */
+
+    function showSection(sectionId, element) {
+
+        // Hide all sections
+        document.querySelectorAll(".section").forEach(function(section) {
+            section.classList.remove("active");
+        });
+
+
+        // Find selected section
+        const selectedSection =
+            document.getElementById(sectionId);
+
+
+        // Show selected section
+        if (selectedSection) {
+
+            selectedSection.classList.add("active");
+
+        }
+
+
+        // Remove active from all navigation items
+        document.querySelectorAll(".nav-item").forEach(function(item) {
+
+            item.classList.remove("active");
+
+        });
+
+
+        // Add active to selected navigation
+        if (element) {
+
+            element.classList.add("active");
+
+        }
+
+
+        // Update page title
+        const titleMap = {
+
+            dashboard: "Admin Dashboard",
+
+            users: "User Management",
+
+            students: "Student Management",
+
+            teachers: "Teacher Management",
+
+            parents: "Parent Management",
+
+            staff: "Staff Management",
+
+            classes: "Class & Section Management",
+
+            "academic-year": "Academic Year Management",
+
+            attendance: "Attendance Management",
+
+            timetable: "Timetable Management",
+
+            examination: "Examination Management",
+
+            fees: "Fees Management",
+
+            leave: "Leave Management",
+
+            announcements: "Notices & Announcements",
+
+            communication: "Communication",
+
+            reports: "Reports",
+
+            documents: "Documents",
+
+            transport: "Transport Management",
+
+            library: "Library Management",
+
+            inventory: "Inventory Management",
+
+            settings: "System Settings"
+
+        };
+
+
+        const pageTitle =
+            document.getElementById("pageTitle");
+
+
+        if (pageTitle && titleMap[sectionId]) {
+
+            pageTitle.textContent =
+                titleMap[sectionId];
+
+        }
+
+
+        // Scroll to top
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* ==========================================
+       STUDENT FORM
+    ========================================== */
+
+    function showAddStudentForm() {
+
+        const form =
+            document.getElementById("addStudentForm");
+
+        if (form) {
+
+            form.classList.add("show");
+
+            form.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    }
+
+
+    function hideAddStudentForm() {
+
+        const form =
+            document.getElementById("addStudentForm");
+
+        if (form) {
+
+            form.classList.remove("show");
+
+        }
+
+    }
+
+
+    async function saveStudentDemo() {
+        const firstName = document.getElementById("studentFirstName").value.trim();
+        const admissionNo = document.getElementById("studentAdmissionNo").value.trim();
+        const admissionDate = document.getElementById("studentAdmissionDate").value;
+
+        if (!firstName || !admissionNo || !admissionDate) {
+            alert("Please fill First Name, Admission Number and Admission Date.");
+            return;
+        }
+
+        const requestData = {
+            firstName: firstName,
+            lastName: document.getElementById("studentLastName").value.trim() || null,
+            dateOfBirth: document.getElementById("studentDateOfBirth").value || null,
+            gender: document.getElementById("studentGender").value || null,
+            email: document.getElementById("studentEmail").value.trim() || null,
+            phone: document.getElementById("studentPhone").value.trim() || null,
+            admissionNo: admissionNo,
+            admissionDate: admissionDate
+        };
+
+        try {
+            const response = await fetch("/api/students/enroll", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(requestData)
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(result.error || "Unable to enroll student. Check the server logs.");
+            }
+
+            alert("Student enrolled successfully!");
+
+            [
+                "studentFirstName",
+                "studentLastName",
+                "studentDateOfBirth",
+                "studentGender",
+                "studentEmail",
+                "studentPhone",
+                "studentAdmissionNo",
+                "studentAdmissionDate"
+            ].forEach(function (id) {
+                document.getElementById(id).value = "";
+            });
+
+            hideAddStudentForm();
+            console.log("Saved student:", result);
+        } catch (error) {
+            alert("Enrollment failed: " + error.message);
+            console.error("Student enrollment error:", error);
+        }
+    }
+
+
+    /* ==========================================
+       TEACHER FORM
+    ========================================== */
+
+    function showAddTeacherForm() {
+
+        const form =
+            document.getElementById("addTeacherForm");
+
+        if (form) {
+
+            form.classList.add("show");
+
+            form.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    }
+
+
+    function hideAddTeacherForm() {
+
+        const form =
+            document.getElementById("addTeacherForm");
+
+        if (form) {
+
+            form.classList.remove("show");
+
+        }
+
+    }
+
+
+    function saveTeacherDemo() {
+
+        alert(
+            "Teacher form is ready. Backend teacher enrollment integration will be connected next."
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
